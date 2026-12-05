@@ -49,7 +49,7 @@ PI_CODING_AGENT_DIR="<PROFILE_DIR>" pi remove npm:pi-subagents
 
 До удаления остановите active runs. Runtime artifacts/sessions остаются и чистятся отдельно после аудита.
 
-## `pi-intercom` 0.17.1
+## `pi-intercom` 0.19.0
 
 ### Назначение
 
@@ -58,12 +58,12 @@ PI_CODING_AGENT_DIR="<PROFILE_DIR>" pi remove npm:pi-subagents
 ### Установка
 
 ```bash
-PI_CODING_AGENT_DIR="<PROFILE_DIR>" pi install npm:pi-intercom@0.17.1
+PI_CODING_AGENT_DIR="<PROFILE_DIR>" pi install npm:pi-intercom@0.19.0
 ```
 
 ### Конфигурация и данные
 
-`<PROFILE_DIR>/intercom/config.json` управляет `enabled`, `confirmSend`, `inboundTrigger`, `replyHint` и trusted broker override. Runtime broker PID/locks/sockets тоже профильные. Messages записываются в session history; mailbox broker — bounded in-memory и не переживает broker restart.
+`<PROFILE_DIR>/intercom/config.json` управляет `enabled`, `confirmSend`, `inboundTrigger`, `replyHint` и trusted broker override. Runtime broker PID/locks/sockets тоже профильные. Messages записываются в session history; mailbox broker — bounded in-memory (с 0.18.0–0.19.0: очередь не теряется при закрытии последней сессии, опоздавший reply доставляется как «late reply», рестарт машины переживается — pid-file и защита сокета от второго брокера). Старое утверждение «mailbox не переживает broker restart» относится к 0.17.1.
 
 Для строгого режима установите `inboundTrigger: "replies"` или `"never"`, а для разделения групп процессов — одинаковый `PI_INTERCOM_SCOPE_ID` только внутри доверенной группы.
 

@@ -22,7 +22,7 @@
 | `oracle.projectResources` | `true` |
 | `oracle.maxFailedAttemptsPerBlocker` | `2` |
 
-В закреплённой **Goal X 0.32.3** строка autonomous runs скрывается при unlimited; появился `showAutonomousRuns`, но пресет не меняется. Recovery дополнительно распознаёт `PROTOCOL_ERROR` и `finish_reason: error`; quota/billing не повторяются. Старые goals читаются, но после сохранения scheduler больше не содержит `nextAction`: перед первой живой работой новой версии сохраните одну копию `.pi/goals` вне Git. Auditor project resources остаются default-off: независимая проверка не наследует исполняемые extensions проекта. Oracle получает project resources по явному запросу владельца.
+В закреплённой **Goal X 0.35.6** пресет не меняется. Новое в 0.35.x: дефолт `maxIdleTurns: 4` (пауза цели после 4 ходов без tool-вызова) — пресет его не переопределяет. Исторические наблюдения обновления 0.32.3 (строка autonomous runs скрывается при unlimited, появился `showAutonomousRuns`; recovery распознаёт `PROTOCOL_ERROR` и `finish_reason: error`; quota/billing не повторяются; старые goals читались, но после сохранения scheduler терял `nextAction` — требовалась копия `.pi/goals` вне Git) относятся к той версии и на 0.35.6 не перепроверялись (NOT VERIFIED). Auditor project resources остаются default-off: независимая проверка не наследует исполняемые extensions проекта. Oracle получает project resources по явному запросу владельца.
 
 Модель выбрана из доступного registry текущей Windows-сессии. Для её вызовов нужен собственный вход в `openai-codex`; сборка не поставляет и не переносит auth. На другой машине модель/провайдер выбираются явно в `/goal-settings`, с сохранением `high` и остальных правил пресета.
 

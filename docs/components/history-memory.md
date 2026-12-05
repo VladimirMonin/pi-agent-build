@@ -14,7 +14,7 @@
 PI_CODING_AGENT_DIR="<PROFILE_DIR>" pi install npm:pi-session-search@1.6.1
 ```
 
-Требуется Node `24+`. Indexing работает на Worker Thread. Примените [profile/runtime patch](../fixes/session-search.md): Code с `--runtime-only`, Task без этого флага.
+Требуется Node `>=22.19` (engines ядра и `pi-session-search`; проверено на 24+, lab-pin `25.8.1`). Indexing работает на Worker Thread. Примените [profile/runtime patch](../fixes/session-search.md): Code с `--runtime-only`, Task без этого флага.
 
 ### Конфигурация и данные
 

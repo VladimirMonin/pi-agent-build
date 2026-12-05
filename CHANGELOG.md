@@ -7,7 +7,7 @@
 - Ядро **Pi 1.6.0 → 1.8.0** (оба профиля): `runtime.lock.json`, `lastChangelogVersion` в шаблонах, `expectedPiVersion` стенда. Дельта: `@earendil-works/*` → 1.8.0 (плюс прямой dep `pi-schema`), `cross-spawn` 7.0.6 → 7.1.2 (3 GHSA, включая critical), `minimatch` 11.0.3 → 11.0.9 (3 GHSA); engines Node не изменились. Из ~143 имён API наших 15 пакетов удалено **0** (сверка экспортов 1.6.0 ↔ тег 1.8.0), контракт `render()` и `virtual-modules.js` байт-стабильны, шаблоны настроек валидны без правок.
 - **Пачка плагинов:** pi-subagents 0.88.0 → 0.90.0 + pi-intercom 0.18.1 → 0.19.0 строгой парой (скрытые контракты idle-wake/session-identity сохранены в обеих версиях), pi-goal-x 0.34.1 → 0.35.6 (peers сверены; новый дефолт `maxIdleTurns: 4` — настройки Goal X не менялись), @juicesharp/rpiv-todo 2.15.0 → 2.16.0. Остальные 11 пинов, патчи и guard'ы не менялись.
 - **Breaking-разбор 1.6.1–1.8.0:** четыре сломанных API (`showCacheMissNotices`, телеметрия, `getShellConfig`, `SessionManager.open`) + rename `openrouter-images` и поведение cross-spawn — состав задет двумя стыками: каталог новых сессий у pi-subagents (`open(file, undefined, cwd)` сохранён и в 0.90.0) и 74 записи `openrouter-images` в живом model store (миграция на загрузке заявлена upstream). Оба вынесены в живую приёмку.
-- Проверки: результаты прогонов — в [заметке выпуска](docs/releases/pi-1.8.0-build.1.md) (заполняются перед коммитом).
+- Проверки: репозиторные гейты прогнаны (run-tests 25/25, verify PS/sh repository-only 0/0, док-гейты 0/0, safety 0/0); средовой дефект PSModulePath/`Get-FileHash` и план живой приёмки — в [заметке выпуска](docs/releases/pi-1.8.0-build.1.md).
 
 ## [pi-v1.6.0-build.1] — 2026-11-22
 
