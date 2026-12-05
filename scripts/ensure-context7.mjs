@@ -12,10 +12,15 @@ export async function ensureContext7({profileDir,adapterRoot,sdkRoot,cwd=process
  process.env.PI_CODING_AGENT_DIR=profileDir;
  const require=createRequire(path.join(path.resolve(sdkRoot),'package.json'));
  const {createJiti}=await import(pathToFileURL(require.resolve('jiti')));
- const jiti=createJiti(import.meta.url,{moduleCache:false});
- const api=await jiti.import(path.join(adapterRoot,'config.ts'),{default:false});
- const utils=await jiti.import(path.join(adapterRoot,'utils.ts'),{default:false});
- const {isServerDisabled}=await jiti.import(path.join(adapterRoot,'types.ts'),{default:false});
+ // Native ESM loader rejects bare Windows paths ('c:' scheme), and outside Pi's
+ // runtime the adapter's typebox imports resolve only through the SDK root
+ // (Pi maps them via virtual modules). Mirror both here.
+ const toUrl=id=>pathToFileURL(path.resolve(id)).href;
+ const alias={};for(const id of ['typebox','typebox/value','typebox/compile']){try{alias[id]=require.resolve(id);}catch{}}
+ const jiti=createJiti(import.meta.url,{moduleCache:false,...(Object.keys(alias).length?{alias}:{})});
+ const api=await jiti.import(toUrl(path.join(adapterRoot,'config.ts')),{default:false});
+ const utils=await jiti.import(toUrl(path.join(adapterRoot,'utils.ts')),{default:false});
+ const {isServerDisabled}=await jiti.import(toUrl(path.join(adapterRoot,'types.ts')),{default:false});
  api.setPiMcpConfigEnabled(true); // Pi 1.4 native mcp.json is an import, not adapter settings.
  const effective=api.loadMcpConfig(undefined,cwd);
  const existing=Object.entries(effective.mcpServers).find(([name])=>name.toLowerCase()==='context7');
