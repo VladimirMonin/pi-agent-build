@@ -8,9 +8,9 @@
 
 | Компонент | Версия | Лицензия | Источник |
 |---|---:|---|---|
-| `@earendil-works/pi-coding-agent` | 1.4.0 | MIT | <https://github.com/earendil-works/pi> |
+| `@earendil-works/pi-coding-agent` | 1.8.0 | MIT | <https://github.com/earendil-works/pi> |
 
-Текущий pin — в runtime lock; metadata установленного candidate 1.4.0 подтверждает имя, версию, MIT и upstream repository. Историческая проверка npm package `0.87.0` (`gitHead` `16787ad5b2dc748047f314ca1bfe7708f30f54f3`) не является runtime-приёмкой 1.4.0.
+Текущий pin — в runtime lock; metadata установленного candidate 1.8.0 подтверждает имя, версию, MIT и upstream repository. Историческая проверка npm package `0.87.0` (`gitHead` `16787ad5b2dc748047f314ca1bfe7708f30f54f3`) не является runtime-приёмкой текущей версии.
 
 ## 15 Pi-пакетов
 
