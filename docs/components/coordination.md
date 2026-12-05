@@ -1,6 +1,6 @@
 # Подагенты и координация
 
-## `pi-subagents` 0.88.0
+## `pi-subagents` 0.90.0
 
 Подробный разбор запуска (foreground/background), контекста (fresh/fork), всех ролей, allowlist инструментов, двух фильтров «плагин vs инструмент» и MCP — [subagents-internals](../notes/subagents-internals.md).
 
@@ -17,7 +17,7 @@
 ### Установка
 
 ```bash
-PI_CODING_AGENT_DIR="<PROFILE_DIR>" pi install npm:pi-subagents@0.88.0
+PI_CODING_AGENT_DIR="<PROFILE_DIR>" pi install npm:pi-subagents@0.90.0
 ```
 
 ### Конфигурация и данные

@@ -331,7 +331,7 @@ try {
         $goal = [array]::FindIndex($common, [Predicate[object]]{ param($e) $e.package -eq 'pi-goal-x' })
         $intercom = [array]::FindIndex($common, [Predicate[object]]{ param($e) $e.package -eq 'pi-intercom' })
         Assert-True ($subagents -ge 0 -and $goal -gt $subagents -and $intercom -gt $goal) 'Subagents -> Goal X -> Intercom order changed'
-        foreach ($pin in @('npm:pi-subagents@0.88.0', 'npm:pi-goal-x@0.34.1', 'npm:pi-intercom@0.18.1', 'npm:pi-mcp-adapter@7.0.1')) {
+        foreach ($pin in @('npm:pi-subagents@0.90.0', 'npm:pi-goal-x@0.35.6', 'npm:pi-intercom@0.19.0', 'npm:pi-mcp-adapter@7.0.1')) {
             Assert-Equal 1 @($common | Where-Object { $_.source -eq $pin }).Count "exact candidate pin missing: $pin"
         }
         foreach ($name in @('code', 'task')) {
@@ -358,10 +358,10 @@ try {
         $profile = Join-Path $piRoot 'agent'
         New-Item -ItemType Directory -Path $profile -Force | Out-Null
         $settingsPath = Join-Path $profile 'settings.json'
-        [IO.File]::WriteAllText($settingsPath, '{"packages":["npm:pi-intercom@0.18.1","npm:pi-goal-x@0.34.1"]}')
+        [IO.File]::WriteAllText($settingsPath, '{"packages":["npm:pi-intercom@0.19.0","npm:pi-goal-x@0.35.6"]}')
         $bad = Invoke-PowerShellFile (Join-Path $RepoRoot 'scripts\verify.ps1') @('-Profile', 'Code', '-PiRoot', $piRoot, '-RepoRoot', $RepoRoot, '-SkipPatchChecks', '-SkipExternalChecks')
         Assert-True ($bad.Output -match 'installed settings must load pinned pi-goal-x before pi-intercom') 'reversed installed order was not rejected'
-        [IO.File]::WriteAllText($settingsPath, '{"packages":["npm:pi-goal-x@0.34.1","npm:pi-intercom@0.18.1"]}')
+        [IO.File]::WriteAllText($settingsPath, '{"packages":["npm:pi-goal-x@0.35.6","npm:pi-intercom@0.19.0"]}')
         $good = Invoke-PowerShellFile (Join-Path $RepoRoot 'scripts\verify.ps1') @('-Profile', 'Code', '-PiRoot', $piRoot, '-RepoRoot', $RepoRoot, '-SkipPatchChecks', '-SkipExternalChecks')
         Assert-True ($good.Output -match 'PASS Code installed goal-x/intercom order') 'correct installed order was not accepted'
     }
