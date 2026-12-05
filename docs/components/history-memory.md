@@ -2,7 +2,7 @@
 
 Подробное устройство обеих систем, встраивания, автоинъекция, консолидация и все лимиты — [memory-and-search-internals](../notes/memory-and-search-internals.md).
 
-## `pi-session-search` 1.6.0
+## `pi-session-search` 1.6.1
 
 ### Назначение
 
