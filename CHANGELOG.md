@@ -2,6 +2,12 @@
 
 Все значимые изменения сборки документируются здесь. Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/). Старые накопленные записи `Unreleased` ниже сохранены без переатрибуции новому выпуску.
 
+## [pi-v1.8.0-build.2] — 2026-12-05
+
+- Фикс установочного помощника `scripts/ensure-context7.mjs` под живой layout ядра: TS-импорты модулей адаптера переведены на `file://`-URL (нативный ESM-загрузчик Node отвергает голые Windows-пути) и добавлен alias `typebox/*` из SDK-корня (вне рантайма Pi virtual modules не работают). Дефект латентный: тесты гоняют функцию только на синтетических фикстурах, последний живой прогон — 2026-11-11 на 1.5.2.
+- Живая приёмка pi-v1.8.0-build.1 закрыта и дописана датированной припиской в заметке выпуска: канарейки Code/Task `PI_READY_OK`, verify PS/sh 0/0, D.2 (мост polza-cost: `origin: background-subagent`, `runId`) и D.4 (round-trip `need_decision`) PASS, headless `turn_end` чист, раскладка сессий сабов не задета breaking `SessionManager.open`; ошибок загрузки расширений 0.
+- Миграция model store выполнена вручную (upstream-миграция покрывает только записи эпохи 1.7.0 и не тронула наши ≤1.6.0): 74 chat-completions image-записи OpenRouter `"api":"openrouter-images"` → `"openrouter-chat-images"`; бэкап `models-store.json.bak-20261205` сохранён.
+
 ## [pi-v1.8.0-build.1] — 2026-12-05
 
 - Ядро **Pi 1.6.0 → 1.8.0** (оба профиля): `runtime.lock.json`, `lastChangelogVersion` в шаблонах, `expectedPiVersion` стенда. Дельта: `@earendil-works/*` → 1.8.0 (плюс прямой dep `pi-schema`), `cross-spawn` 7.0.6 → 7.1.2 (3 GHSA, включая critical), `minimatch` 11.0.3 → 11.0.9 (3 GHSA); engines Node не изменились. Из ~143 имён API наших 15 пакетов удалено **0** (сверка экспортов 1.6.0 ↔ тег 1.8.0), контракт `render()` и `virtual-modules.js` байт-стабильны, шаблоны настроек валидны без правок.

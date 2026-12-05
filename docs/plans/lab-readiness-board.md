@@ -1,8 +1,12 @@
 # Readiness — переносимый стенд и выпуск следующей сборки Pi
 
-## Текущая сборка Pi 1.8.0 build.1
+## Текущая сборка Pi 1.8.0 build.2
 
-[Release notes](../releases/pi-1.8.0-build.1.md). Ядро **Pi 1.6.0 → 1.8.0** и пачка плагинов: pi-subagents 0.90.0 + pi-intercom 0.19.0 (строгой парой), pi-goal-x 0.35.6, @juicesharp/rpiv-todo 2.16.0. Патчи, дефолтные модели, настройки Goal X и внешние инструменты не менялись. Breaking-изменения ядра 1.6.1–1.8.0 разобраны по составу: из ~143 имён API удалено 0; два задетых стыка (`SessionManager.open` у pi-subagents, rename `openrouter-images` в model store) вынесены в живую приёмку. Репозиторные гейты прогнаны (run-tests 25/25, verify PS/sh 0/0, док-гейты 0/0, safety 0/0); живая приёмка выполняется после установки, результаты — в release notes.
+[Release notes](../releases/pi-1.8.0-build.2.md). Минирелиз-фикс: `scripts/ensure-context7.mjs` починен под живой layout ядра (file://-импорты + alias `typebox/*` из SDK-корня); живая приёмка build.1 закрыта (канарейки `PI_READY_OK` ×2, verify PS/sh 0/0, D.2/D.4 PASS, шов `SessionManager.open` не задет, ошибок загрузки расширений 0); миграция model store выполнена вручную (74 записи, бэкап сохранён). NOT TESTED: визуальный TUI, D.3/D.7 (TUI), D.6 на новой паре, headless с активной Goal.
+
+## Исторический принятый выпуск Pi 1.8.0 build.1
+
+[Release notes](../releases/pi-1.8.0-build.1.md). Ядро **Pi 1.6.0 → 1.8.0** и пачка плагинов: pi-subagents 0.90.0 + pi-intercom 0.19.0 (строгой парой), pi-goal-x 0.35.6, @juicesharp/rpiv-todo 2.16.0. Патчи, дефолтные модели, настройки Goal X и внешние инструменты не менялись. Breaking-изменения ядра 1.6.1–1.8.0 разобраны по составу: из ~143 имён API удалено 0; два задетых стыка (`SessionManager.open` у pi-subagents, rename `openrouter-images` в model store) закрыты живой приёмкой (дописана датированной припиской в release notes).
 
 ## Исторический принятый выпуск Pi 1.6.0 build.1
 
