@@ -5,6 +5,9 @@ Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Stop'
 
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+# Shared helpers; also repairs PSModulePath ordering for Windows PowerShell 5.1
+# sessions launched from under PowerShell 7 (see the guard in common.ps1).
+. (Join-Path $RepoRoot 'scripts\common.ps1')
 $PowerShellExe = (Get-Process -Id $PID).Path
 $script:Passed = 0
 $script:Failed = 0

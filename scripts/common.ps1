@@ -1,5 +1,20 @@
 Set-StrictMode -Version 2.0
 
+# Windows PowerShell 5.1 loses its core utility cmdlets (Get-FileHash and peers) when a
+# PowerShell 7 installation (Store/MSIX) exported its own module dirs ahead of the system
+# ones and this script runs under that environment. Fix the order for this process only:
+# the 5.1 system module dirs first, every other entry kept in its original order.
+if ($PSVersionTable.PSVersion.Major -lt 6 -and $env:PSModulePath) {
+    $psModuleEntries = @($env:PSModulePath -split ';' | Where-Object { $_ -ne '' })
+    $psSystemModuleDirs = @('C:\Windows\system32\WindowsPowerShell\v1.0\Modules', 'C:\Program Files\WindowsPowerShell\Modules')
+    $psMovedModuleDirs = @($psSystemModuleDirs | Where-Object { $psModuleEntries -contains $_ })
+    $psOtherModuleDirs = @($psModuleEntries | Where-Object { $psSystemModuleDirs -notcontains $_ })
+    if ($psMovedModuleDirs.Count -gt 0) {
+        $psFixedModulePath = (@($psMovedModuleDirs) + $psOtherModuleDirs) -join ';'
+        if ($psFixedModulePath -ne $env:PSModulePath) { $env:PSModulePath = $psFixedModulePath }
+    }
+}
+
 function Resolve-FullPath {
     param([Parameter(Mandatory = $true)][string]$Path)
     return [System.IO.Path]::GetFullPath($Path)
