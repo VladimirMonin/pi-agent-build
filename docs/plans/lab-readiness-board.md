@@ -1,6 +1,10 @@
 # Readiness — переносимый стенд и выпуск следующей сборки Pi
 
-## Текущая сборка Pi 1.8.0 build.2
+## Текущая сборка Pi 1.8.0 build.3
+
+[Release notes](../releases/pi-1.8.0-build.3.md). Минирелиз: проверки сборки не падают при запуске из-под PowerShell 7 (первопричина устранена в `scripts/common.ps1`: процессный порядок модулей для Windows PowerShell 5.1; система и сама 7-я не тронуты). Состав — как в build.2. Проверки (все прогоны 2026-12-06): run-tests 25/25 в «отравленном» окружении, verify 0/0, док-гейты 0/0, safety 611 файлов без находок — полный список с командами в release notes. NOT TESTED: другие машины с иными сборками PowerShell.
+
+## Исторический принятый выпуск Pi 1.8.0 build.2
 
 [Release notes](../releases/pi-1.8.0-build.2.md). Минирелиз-фикс: `scripts/ensure-context7.mjs` починен под живой layout ядра (file://-импорты + alias `typebox/*` из SDK-корня); живая приёмка build.1 закрыта (канарейки `PI_READY_OK` ×2, verify PS/sh 0/0, D.2/D.4 PASS, шов `SessionManager.open` не задет, ошибок загрузки расширений 0); миграция model store выполнена вручную (74 записи, бэкап сохранён). NOT TESTED: визуальный TUI, D.3/D.7 (TUI), D.6 на новой паре, headless с активной Goal.
 
