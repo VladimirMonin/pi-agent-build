@@ -1,6 +1,10 @@
 # Readiness — переносимый стенд и выпуск следующей сборки Pi
 
-## Текущая сборка Pi 1.8.0 build.3
+## Текущая сборка Pi 1.10.0 build.1
+
+[Release notes](../releases/pi-1.10.0-build.1.md). Ядро **Pi `1.8.0 → 1.10.0`**, **`pi-polza 0.3.1 → 0.3.2`** (`1ae55818...`, тег `v0.3.2`: консервативный `maxTokens` на проводе при конфликтах Polza/OpenRouter и потолок `131072` для `unknown`, `supportedThinkingEfforts` + verified-overrides для `minimax/minimax-m4`, точный 1-разовый in-memory кламп при явном 400 `max tokens > N` + безопасная диагностика 400, ручной `probe-limits.ts`), и фикс StrictMode в `scripts/common.ps1` (`Get-CredentialEnvOverrides` для провайдеров `models.json` без `apiKey`). Остальные 14 пакетов, патчи (7/7 PASS) и внешние инструменты сохранены. Рабочие профили Code и Task обновлены; `DefaultResourceLoader` 15/0 и 10/0, `ensure-context7` PASS Both, `verify.ps1` и `verify.sh` Both 0/0, `run-tests.ps1` 26/26, док-гейты и safety 0/0. Известное ограничение 1.10.0: `codemode.reachesTools` возвращает `[]` → `+codemode` с ленивым MCP на `pi-mcp-adapter@7.0.1` и `pi-subagents` с `builtin:mcp` не проверялись и ждут апстрим-адаптации `registerPendingNamespace` (в канонических профилях оба выключены по умолчанию). NOT TESTED: live-канарейки, визуальный TUI, нативный POSIX.
+
+## Исторический принятый выпуск Pi 1.8.0 build.3
 
 [Release notes](../releases/pi-1.8.0-build.3.md). Минирелиз: проверки сборки не падают при запуске из-под PowerShell 7 (первопричина устранена в `scripts/common.ps1`: процессный порядок модулей для Windows PowerShell 5.1; система и сама 7-я не тронуты). Состав — как в build.2. Проверки (все прогоны 2026-12-06): run-tests 25/25 в «отравленном» окружении, verify 0/0, док-гейты 0/0, safety 611 файлов без находок — полный список с командами в release notes. NOT TESTED: другие машины с иными сборками PowerShell.
 

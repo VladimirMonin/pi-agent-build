@@ -281,6 +281,34 @@ try {
         Assert-Equal '25.8.1' (Get-VersionFromText 'v25.8.1') 'Node version parse failed'
     }
 
+    Test-Case 'credential env overrides tolerate providers without apiKey' {
+        $root = New-TestRoot
+        $modelsPath = Join-Path $root 'models.json'
+        [IO.File]::WriteAllText($modelsPath, @'
+{
+  "providers": {
+    "overrides-only": { "modelOverrides": { "contextWindow": 8192 } },
+    "null-provider": null,
+    "env-ref": { "apiKey": "$TEST_POLZA_FAKE_VAR" },
+    "command-key": { "apiKey": "!python dummy.py" }
+  }
+}
+'@)
+        $keyName = 'TEST_POLZA_FAKE_VAR'
+        $saved = [Environment]::GetEnvironmentVariable($keyName, 'Process')
+        try {
+            [Environment]::SetEnvironmentVariable($keyName, 'process-scope-sentinel', 'Process')
+            $result = Get-CredentialEnvOverrides -ModelsPath $modelsPath
+            Assert-Equal 'process-scope-sentinel' ([string]$result[$keyName]) 'env-referenced apiKey was not resolved from Process scope'
+            Assert-Equal 1 $result.Count 'missing, null or command apiKey leaked into overrides'
+        } finally {
+            [Environment]::SetEnvironmentVariable($keyName, $saved, 'Process')
+        }
+        [IO.File]::WriteAllText((Join-Path $root 'no-providers.json'), '{"default":"some-model"}')
+        $noProviders = Get-CredentialEnvOverrides -ModelsPath (Join-Path $root 'no-providers.json')
+        Assert-Equal 0 $noProviders.Count 'models.json without providers must yield no overrides'
+    }
+
     Test-Case 'lock manifests reference existing schemas' {
         foreach ($name in @('runtime', 'pi-packages', 'external-tools')) {
             $manifestPath = Join-Path $RepoRoot "manifests\$name.lock.json"

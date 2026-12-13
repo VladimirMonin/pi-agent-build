@@ -28,13 +28,13 @@
         "version": "2.16.0"
       },
       {
-        "source": "https://github.com/VladimirMonin/pi-polza@878fd144fd7eebe12b34342a8eb21a2cb8b143c9",
+        "source": "https://github.com/VladimirMonin/pi-polza@1ae5581850b17d0cbc6afa5eeeecc5a53ca9af18",
         "package": "pi-polza",
-        "version": "0.3.1",
+        "version": "0.3.2",
         "kind": "git-commit",
-        "commit": "878fd144fd7eebe12b34342a8eb21a2cb8b143c9",
-        "tagObject": "a9dc20ef831a425cd0ab2e26f3a6981fb62e1691",
-        "releaseTag": "v0.3.1"
+        "commit": "1ae5581850b17d0cbc6afa5eeeecc5a53ca9af18",
+        "tagObject": "5364835cc18b8e01a4c6a7d086b006a98a2bf00c",
+        "releaseTag": "v0.3.2"
       },
       {
         "source": "npm:pi-subagents@0.90.0",
@@ -58,7 +58,7 @@
         "version": "2.6.2",
         "enabledExtensions": [],
         "state": "installed-disabled",
-        "reason": "disabled by default: incompatible with system-role conversation blocks on Pi 0.87 (verified there); not re-verified on Pi 1.6.0/1.8.0"
+        "reason": "disabled by default: incompatible with system-role conversation blocks on Pi 0.87 (verified there); not re-verified on Pi 1.6.0/1.8.0/1.10.0"
       },
       {
         "source": "npm:pi-session-search@1.6.1",

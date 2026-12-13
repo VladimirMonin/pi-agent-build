@@ -4,7 +4,7 @@ Regenerate: node scripts/gen-composition.mjs · freshness gate: node scripts/gen
 
 # Состав сборки (генерируется)
 
-Ядро **Pi 1.8.0** само поставляет базовые инструменты и SDK-подмостки для расширений (`@earendil-works/pi-ai`, `pi-agent-core`, `pi-coding-agent`, `pi-tui`, `typebox`) — это не плагины. Всё в таблице ниже — **Pi-пакеты**: отдельные npm/git-пакеты с закреплёнными версиями. Источник истины — `manifests/pi-packages.lock.json`; эта таблица лишь читаемое представление.
+Ядро **Pi 1.10.0** само поставляет базовые инструменты и SDK-подмостки для расширений (`@earendil-works/pi-ai`, `pi-agent-core`, `pi-coding-agent`, `pi-tui`, `typebox`) — это не плагины. Всё в таблице ниже — **Pi-пакеты**: отдельные npm/git-пакеты с закреплёнными версиями. Источник истины — `manifests/pi-packages.lock.json`; эта таблица лишь читаемое представление.
 
 Легенда: ✅ активен · ⛔ установлен, но выключен (`"extensions": []` — расширения не загружаются; включается правкой одной строки в шаблоне профиля) · — пакет не входит в профиль.
 
@@ -14,7 +14,7 @@ Regenerate: node scripts/gen-composition.mjs · freshness gate: node scripts/gen
 | `pi-trace-extension` | 0.1.16 | npm | ⛔ | ⛔ | Trace — трассировка сессий (политика сборки: установлен, выключен по умолчанию) |
 | `pi-context-inspector` | 1.3.0 | npm | ✅ | ✅ | Диагностика контекстного окна |
 | `@juicesharp/rpiv-todo` | 2.16.0 | npm | ✅ | ✅ | Список задач (todo) |
-| `pi-polza` | 0.3.1 | git | ✅ | ✅ | Запасной провайдер Polza AI |
+| `pi-polza` | 0.3.2 | git | ✅ | ✅ | Запасной провайдер Polza AI |
 | `pi-subagents` | 0.90.0 | npm | ✅ | ✅ | Сабы — делегирование и сценарии из нескольких агентов |
 | `pi-goal-x` | 0.35.6 | npm | ✅ | ✅ | Goal X — автономная работа с целями |
 | `pi-intercom` | 0.19.0 | npm | ✅ | ✅ | Связь между сессиями |

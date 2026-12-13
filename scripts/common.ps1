@@ -189,9 +189,15 @@ function Get-CredentialEnvOverrides {
     $result = @{}
     if (-not (Test-Path -LiteralPath $ModelsPath -PathType Leaf)) { return $result }
     try { $models = Read-JsonFile $ModelsPath } catch { return $result }
-    if ($null -eq $models.providers) { return $result }
+    # A valid provider entry may carry only modelOverrides/baseUrl/compat/headers and no
+    # apiKey property at all; StrictMode 2.0 throws PropertyNotFoundStrict on direct access
+    # to a missing property, so probe the property bag instead of reading $provider.apiKey.
+    if ($null -eq $models -or $null -eq $models.PSObject.Properties['providers'] -or $null -eq $models.providers) { return $result }
     foreach ($provider in @($models.providers.PSObject.Properties | ForEach-Object { $_.Value })) {
-        $key = [string]$provider.apiKey
+        if ($null -eq $provider) { continue }
+        $keyProperty = $provider.PSObject.Properties['apiKey']
+        if ($null -eq $keyProperty -or $keyProperty.Value -isnot [string]) { continue }
+        $key = $keyProperty.Value
         if ($key -notmatch '^\$(?:\{([A-Za-z_][A-Za-z0-9_]*)\}|([A-Za-z_][A-Za-z0-9_]*))$') { continue }
         $name = if ($Matches[1]) { $Matches[1] } else { $Matches[2] }
         if ($result.ContainsKey($name)) { continue }

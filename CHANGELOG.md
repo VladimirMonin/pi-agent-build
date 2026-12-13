@@ -2,6 +2,14 @@
 
 Все значимые изменения сборки документируются здесь. Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/). Старые накопленные записи `Unreleased` ниже сохранены без переатрибуции новому выпуску.
 
+## [pi-v1.10.0-build.1] — 2026-12-13
+
+- Ядро **Pi `1.8.0 → 1.10.0`** (оба профиля): обновлены `runtime.lock.json`, `lastChangelogVersion` в обоих шаблонах, `config/lab-stand.example.json` и таблица `docs/components/composition.md`. Остальные 14 пакетов, патчи (7/7 PASS) и внешние инструменты сохранены.
+- **`pi-polza` `0.3.1 → 0.3.2`** (`1ae5581850b17d0cbc6afa5eeeecc5a53ca9af18`, тег `v0.3.2`, tag object `5364835cc18b8e01a4c6a7d086b006a98a2bf00c`): консервативный расчёт `maxTokens` на проводе (`min(polza, openrouter)` при конфликте каталогов, потолок `131072` при `unknown`), поддержка `supportedThinkingEfforts` в `overrides/models.ts` + две подтверждённые записи для `minimax/minimax-m4` (`262144`, `["low","high","xhigh","max"]`), точный 1-разовый in-memory кламп при явном HTTP 400 `max tokens > N` + безопасная диагностика 400 без промптов/ключей, ручной `scripts/probe-limits.ts`.
+- **Фикс верификатора (`scripts/common.ps1`):** `Get-CredentialEnvOverrides` больше не падает под `Set-StrictMode 2.0`, если провайдер в `models.json` содержит только `modelOverrides` (без `apiKey`); добавлен регресс-тест в `tests/scripts/run-tests.ps1`.
+- **Breaking-разбор Pi 1.10.0:** `codemode.reachesTools` теперь возвращает `[]` (заменено на `pi.registerPendingNamespace`); `tool_search` (`"all"`) и прямые прокси `mcp`/`mcp__<server>` не задеты, а `+codemode` + ленивый MCP на `pi-mcp-adapter@7.0.1` и `pi-subagents` с `builtin:mcp` зафиксированы как известные ограничения до апстрим-обновления адаптера (в канонических профилях оба механизма выключены по умолчанию).
+- Проверки (2026-12-13): `pi-polza` `npm test` 193 PASS / 0 FAIL / 47 SKIP (вкл. `startup-native` 8/8), живая загрузка расширений на Pi 1.10.0 Code 15/0 и Task 10/0, `ensure-context7` PASS Both, `apply-patches -Mode Check` 7/7, `verify.ps1` и `verify.sh` Both 0/0, `run-tests.ps1` 26/26, док-гейты и safety 0/0. Подробности и `NOT TESTED` — в [заметке выпуска](docs/releases/pi-1.10.0-build.1.md).
+
 ## [pi-v1.8.0-build.3] — 2026-12-06
 
 - Проверки сборки больше не падают при запуске из-под PowerShell 7: `scripts/common.ps1` при старте приводит порядок `PSModulePath` к правильному только в текущем процессе (системные каталоги Windows PowerShell 5.1 — впереди, остальные записи без потерь), `tests/scripts/run-tests.ps1` подключает общий `common.ps1`. Корень: PowerShell 7 (Store) подсовывает дочерним 5.1-процессам свои каталоги модулей впереди системных — `Get-FileHash` и соседние cmdlet'ы «не распознаются»; системные настройки и сама PowerShell 7 не тронуты, обходные костыли отменены.
